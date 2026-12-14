@@ -1,0 +1,47 @@
+# Copy to local-values.yml and fill in INSIDE the company network.
+# Never commit the filled file to a public repository.
+
+company:
+  github_org: "<GITHUB_ORG>"
+  github_server_url: "<https://github.internal.example>"
+  templates_repo: "<TEMPLATES_REPO_NAME>"
+
+team:
+  name: "<TEAM>"                 # used in database names
+  repo: "<TEAM_REPO_NAME>"
+
+naming:
+  stages: [DVLP, TEST, RLSE, PROD]
+  pattern_dvlp: "DVLP_{TEAM}_{SUFFIX}"
+  pattern_slot: "{STAGE}_{TEAM}_{N}"
+  pattern_prod: "PROD_{TEAM}"
+  slot_range: [1, 15]
+  ops_schema: "<OPS_SCHEMA>"     # holds MIGRATION_HISTORY
+
+snowflake:
+  account: "<ACCOUNT_IDENTIFIER>"
+  cli_version: "<PINNED_VERSION>"
+  ci_role: "<DVLP_CI_ROLE>"
+  ci_warehouse: "<CI_WAREHOUSE>"
+  dev_owner_role: "<DVLP_OWNER_ROLE>"
+
+packages:
+  python_index_url: "<INTERNAL_PYPI_URL>"
+  npm_registry_url: "<INTERNAL_NPM_URL>"
+
+octopus:
+  server_url: "<OCTOPUS_URL>"
+  space: "<SPACE>"
+  project: "<PROJECT>"
+  use_tenants: true
+
+servers:
+  app_root: 'D:\apps'
+  keep_versions: 3
+
+release:
+  numbering: "YY.NN"
+  cadence_days: 14
+
+notifications:
+  channel: "<TEAM_CHANNEL_OR_MAILBOX>"
